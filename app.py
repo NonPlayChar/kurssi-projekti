@@ -237,7 +237,8 @@ def delete_page(postid, post):
                 db.delete_post(postid)
                 return redirect(url_for('index'))
             except sqlite3.Error:
-                return render_template('delete-post.html', post=post, error='Failed to delete post.')
+                flash('Failed to delete post. Please try again.')
+                return render_template('delete-post.html', post=post)
         elif request.form['action'] == 'Palaa takaisin':
             return redirect(url_for('index'))
     return render_template('delete-post.html', post=post)
@@ -254,7 +255,8 @@ def edit_page(postid, post):
             db.update_content(update_title, updated_desc, postid)
             return redirect(url_for('post_page', postid=postid))
         except sqlite3.Error:
-            return render_template('edit-post.html', post=post, error='Failed to update post.')
+            flash('Failed to update post. Please try again.')
+            return redirect(url_for('edit_page', postid=postid))
     return render_template('edit-post.html', post=post)
 
 
