@@ -157,6 +157,7 @@ def posting_page():
     if not session.get('userid'):
         return redirect(url_for('login'))
     if request.method == 'POST':
+        validate_csrf_token()
         t = request.form['title']
         content = request.form['content']
         try:
@@ -173,6 +174,7 @@ def post_page(postid: int):
     if request.method == 'POST':
         if not session.get('userid'):
             return redirect(url_for('login'))
+        validate_csrf_token()
         
         comment = request.form['comment']
         try:
@@ -229,6 +231,7 @@ def unlike_post(postid: int):
 @isAuth
 def delete_page(postid, post):
     if request.method == 'POST':
+        validate_csrf_token()
         if request.form['action'] == 'Poista':
             try:
                 db.delete_post(postid)
@@ -244,6 +247,7 @@ def delete_page(postid, post):
 @isAuth
 def edit_page(postid, post):
     if request.method == 'POST':
+        validate_csrf_token()
         update_title = request.form['title']
         updated_desc = request.form['content']
         try:
