@@ -54,7 +54,7 @@ def create_user(uname, pswrd, pfp=None):
         db.close()
 
 
-def login_user(uname, pswrd) -> any:
+def login_user(uname, pswrd):
     db = get_db()
     try:
         epwrd = hashit(pswrd)
