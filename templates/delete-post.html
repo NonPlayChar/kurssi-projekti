@@ -9,4 +9,7 @@
             <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
             <input type="submit" name="action" value="Poista">
         </form>
+        {% for message in get_flashed_messages() %}
+            <p style="color: red;"> {{ message }} </p>
+        {% endfor %}
 {% endblock %}

@@ -16,6 +16,9 @@
             <input type="submit" value="Hae" />
         </form>
     </div>
+    {% for message in get_flashed_messages() %}
+      <p style="color: red;"> {{ message }} </p>
+    {% endfor %}
 
     {% if query %}
     <hr />

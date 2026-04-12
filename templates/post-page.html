@@ -37,6 +37,9 @@
     {% else %}
       <p>Sinun on kirjauduttava sisään kommentoidaksesi.</p>
     {% endif %}
+    {% for message in get_flashed_messages() %}
+      <p style="color: red;"> {{ message }} </p>
+    {% endfor %}
     <hr />
     <br>
     {% for comment in comments %}
