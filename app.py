@@ -32,7 +32,8 @@ def validate_csrf_token():
     token_from_form = request.form.get('csrf_token')
     token_from_session = session.get('csrf_token')
     if not token_from_form or not token_from_session or token_from_form != token_from_session:
-        abort(403)
+        flash('Invalid CSRF token. Please try again.')
+        return redirect(request.referrer or url_for('index'))
 
 def isAuth(f):
     @wraps(f)
