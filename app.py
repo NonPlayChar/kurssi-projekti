@@ -13,6 +13,8 @@ db.initiate_database()
 
 
 def should_increment_visit(target_type, target_id):
+    if not session.get('userid'):
+        return False
     key = f"{target_type}:{target_id}"
     last_page_visits = session.get('last_page_visits', {})
     if not isinstance(last_page_visits, dict):
