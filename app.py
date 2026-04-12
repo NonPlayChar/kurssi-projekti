@@ -180,8 +180,8 @@ def post_page(postid: int):
         try:
             db.create_comment(session['userid'], postid, comment)
         except sqlite3.Error:
-            # maybe flash error, for now, just redirect
-            pass
+            flash('Failed to add comment. Please try again.')
+            redirect(url_for('post_page', postid=postid))
         return redirect(url_for('post_page', postid=postid))
 
     if should_increment_visit('post', postid):
