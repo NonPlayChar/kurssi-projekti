@@ -75,7 +75,7 @@ def register():
             return redirect(url_for('success'))
         except sqlite3.IntegrityError:
             flash('Käyttäjänimi on jo käytössä.')
-            return redirect(url_for('register'))
+            return render_template('register.html', username=username)
     return render_template('register.html')
 
 
@@ -102,7 +102,7 @@ def login():
         except ValueError as e:
             error_message = str(e)
             flash(error_message)
-            return redirect(url_for('login'), next_page=next_url)
+            return render_template('login.html', next_page=next_url, username=username)
     return render_template('login.html')
 
 
