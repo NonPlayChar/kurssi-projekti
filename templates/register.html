@@ -9,7 +9,11 @@
         <form action="/register" method="POST" id="login-form">
             <label id='username' for="username">Käyttäjänimi</label>
             <br>
-            <input type="text" name="username" id="username" placeholder="Username" required>
+            {% if username %}
+                <input type="text" name="username" id="username" placeholder="ComputerEnthusiast" value="{{ username }}" required>
+            {% else %}
+                <input type="text" name="username" id="username" placeholder="ComputerEnthusiast" required>
+            {% endif %}
             <br><br>
 
             <label id='password' for="password">Salasana</label>
