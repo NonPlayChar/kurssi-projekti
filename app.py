@@ -66,7 +66,10 @@ def register():
     if request.method == 'POST':
         username = request.form['username']
         password = request.form['password']
-
+        password_again = request.form['passwordagain']
+        if password != password_again:
+            flash('Salasanat eivät täsmää.')
+            return render_template('register.html', username=username)
         try:
             db.create_user(username, password)
             return redirect(url_for('success'))
