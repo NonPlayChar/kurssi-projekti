@@ -27,8 +27,11 @@ Sivustossa on vielä paljon asioita jotka tulee käsitellä ennen lopullista pal
 - Profile photos
 - Post link, photo, mention
 - Post include author
+- Post link shows comments count
+- Post show flag
 - Links to userpages
 - More search categrories
+- add regex
 - Make `base.css` more readable and organized
 - Changing userdata and delete userdata
 - Check for vulnerabilities
