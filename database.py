@@ -16,6 +16,23 @@ def get_db():
 def to_dict(key, value) -> dict:
     return {key[i]: value[i] for i in range(len(key))}
 
+def get_all_classes():
+    db = get_db()
+    try:
+        cursor = db.cursor()
+        fetch_result = cursor.execute('SELECT title, value FROM classes').fetchall()
+        classes = {}
+        for title, value in fetch_result:
+            classes[title] = []
+        for title, value in fetch_result:
+            classes[title].append(value)
+        return classes
+    except sqlite3.Error as e:
+        print(f'Database error in get_all_classes: {e}')
+        raise
+    finally:
+        db.close()
+
 
 def initiate_database() -> None:
     print('database: Initiating database')
