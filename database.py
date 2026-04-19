@@ -123,12 +123,17 @@ def fetch_userids() -> list:
         db.close()
 
 
-def create_post(uid: int, t, d):
+def create_post(uid: int, t, d, flag_value):
     db = get_db()
     try:
+        postid = token(fetch_postids())
         db.execute('''INSERT INTO posts
                     (postid, userid, title, content, timestamp) VALUES (?, ?, ?, ?, datetime('now'))
-                    ''', (token(fetch_postids()), int(uid), t, d))
+                    ''', (postid, int(uid), t, d))
+        db.commit()
+        db.execute('''
+                   INSERT INTO post_classes (postid, title, value) VALUES (?, ?, ?)
+                   ''', (postid, 'flag', flag_value))
         db.commit()
     except sqlite3.Error as e:
         print(f'Database error in create_post: {e}')
