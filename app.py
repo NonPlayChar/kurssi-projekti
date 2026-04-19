@@ -170,15 +170,16 @@ def posting_page():
         validate_csrf_token()
         t = request.form['title']
         content = request.form['content']
+        flag_value = request.form['flag'] if request.form['flag'] else None
         try:
-            db.create_post(session['userid'], t, content)
+            db.create_post(session['userid'], t, content, flag_value)
             return redirect(url_for('index'))
         except sqlite3.Error:
             flash('Failed to create post. Please try again.')
             return redirect(url_for('posting_page'))
     if 'csrf_token' not in session:
         session['csrf_token'] = secret_key()
-    return render_template('create-post.html')
+    return render_template('create-post.html', flags=db.get_all_classes().get('flag', []))
 
 
 @app.route('/post/<int:postid>', methods=['GET', 'POST'])
