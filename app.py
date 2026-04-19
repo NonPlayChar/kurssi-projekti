@@ -86,8 +86,11 @@ def success():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'GET':
+        if 'csrf_token' not in session:
+            session['csrf_token'] = secret_key()
         return render_template('login.html', next_page=request.referrer)
     if request.method == 'POST':
+        validate_csrf_token()
         username = request.form.get('username')
         password = request.form.get('password')
         next_url = request.form.get('next_page') or url_for('index')
@@ -127,6 +130,7 @@ def like_user(userid: int):
     user_id = session.get('userid')
     if not user_id:
         return redirect(url_for('login'))
+    validate_csrf_token()
     try:
         db.create_page_like('user', userid, user_id)
     except sqlite3.Error:
@@ -139,6 +143,7 @@ def unlike_user(userid: int):
     user_id = session.get('userid')
     if not user_id:
         return redirect(url_for('login'))
+    validate_csrf_token()
     try:
         db.delete_page_like('user', userid, user_id)
     except sqlite3.Error:
@@ -168,6 +173,8 @@ def posting_page():
         except sqlite3.Error:
             flash('Failed to create post. Please try again.')
             return redirect(url_for('posting_page'))
+    if 'csrf_token' not in session:
+        session['csrf_token'] = secret_key()
     return render_template('create-post.html')
 
 
@@ -210,6 +217,7 @@ def like_post(postid: int):
     user_id = session.get('userid')
     if not user_id:
         return redirect(url_for('login'))
+    validate_csrf_token()
     try:
         db.create_page_like('post', postid, user_id)
     except sqlite3.Error:
@@ -222,6 +230,7 @@ def unlike_post(postid: int):
     user_id = session.get('userid')
     if not user_id:
         return redirect(url_for('login'))
+    validate_csrf_token()
     try:
         db.delete_page_like('post', postid, user_id)
     except sqlite3.Error:
@@ -243,6 +252,8 @@ def delete_page(postid, post):
                 return render_template('delete-post.html', post=post)
         elif request.form['action'] == 'Palaa takaisin':
             return redirect(url_for('index'))
+    if 'csrf_token' not in session:
+        session['csrf_token'] = secret_key()
     return render_template('delete-post.html', post=post)
 
 
@@ -259,6 +270,8 @@ def edit_page(postid, post):
         except sqlite3.Error:
             flash('Failed to update post. Please try again.')
             return redirect(url_for('edit_page', postid=postid))
+    if 'csrf_token' not in session:
+        session['csrf_token'] = secret_key()
     return render_template('edit-post.html', post=post)
 
 
