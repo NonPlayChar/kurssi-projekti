@@ -282,12 +282,16 @@ def edit_page(postid, post):
 @app.route("/search")
 def search():
     query = request.args.get("query")
+    flag = request.args.get("flag")
     try:
-        results = db.search_post(query) if query else []
+        if query or flag:
+            results = db.search_post(query, flag)
+        else:
+            results = []
     except sqlite3.Error:
         flash('Search failed. Please try again.')
         redirect(url_for('search'))
-    return render_template("search.html", query=query, results=results)
+    return render_template("search.html", flags=db.get_all_classes().get('flag', []), flag=flag, query=query, results=results)
 
 
 @app.route('/test')
