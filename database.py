@@ -24,6 +24,10 @@ def initiate_database() -> None:
             conn.execute('PRAGMA foreign_keys = ON')
             schema = f.read()
             conn.executescript(schema)
+        with sqlite3.connect('database.db') as conn, open('init.sql', 'r') as f:
+            conn.execute('PRAGMA foreign_keys = ON')
+            schema = f.read()
+            conn.executescript(schema)
         print('database: Ready!')
     except FileNotFoundError:
         print('Error: schema.sql file not found.')
