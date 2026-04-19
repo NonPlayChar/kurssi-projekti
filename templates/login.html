@@ -22,6 +22,7 @@
             <br><br>
             
             <input type="hidden" name="next_page", value="{{ next_page }}">
+            <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
             <input type="submit" value="Kirjaudu sisään">
             {% for message in get_flashed_messages() %}
                 <p style="color: red;"> {{ message }} </p>

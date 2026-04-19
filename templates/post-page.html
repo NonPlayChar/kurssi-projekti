@@ -16,10 +16,12 @@
     {% if session.get('userid') %}
       {% if not liked %}
         <form action="{{ url_for('like_post', postid=post.get('postid')) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
           <button type="submit">Tykkää postauksesta</button>
         </form>
       {% else %}
         <form action="{{ url_for('unlike_post', postid=post.get('postid')) }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
           <button type="submit">Poista tykkäys postauksesta</button>
         </form>
       {% endif %}
