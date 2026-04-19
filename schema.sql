@@ -17,6 +17,20 @@ CREATE TABLE IF NOT EXISTS posts (
   FOREIGN KEY (userid) REFERENCES userdata(userid) ON DELETE CASCADE
 );
 
+CREATE TABLE IF NOT EXISTS classes (
+  id        INTEGER PRIMARY KEY,
+  title     TEXT,
+  value     TEXT
+);
+
+CREATE TABLE IF NOT EXISTS post_classes (
+  postid     INTEGER PRIMARY KEY,
+  title      TEXT,
+  value      TEXT,
+  FOREIGN KEY (postid) REFERENCES posts(postid) ON DELETE CASCADE
+  
+);
+
 CREATE TABLE IF NOT EXISTS comments (
   commentid  INTEGER PRIMARY KEY,
   postid     INTEGER NOT NULL,
