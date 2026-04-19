@@ -4,7 +4,7 @@
 
 {% block content %}
     <div>
-        <form action="/search" method="get">
+        <form name="text" action="/search" method="get">
             <p>
             Hakusana:
             {% if query %}
@@ -13,14 +13,27 @@
             <input type="text" id="query" name="query" />
             {% endif %}
             </p>
+            Flag:
+                <select name="flag" id="flag">
+                    {% if flag %}
+                        <option value="">{{ flag }}</option>
+                    {% else %}
+                        <option value="">(valitse)</option>
+                    {% endif %}
+                    {% for flag in flags %}
+                        <option value="{{ flag }}">{{ flag }}</option>
+                    {% endfor %}
+                    </select>
+                <br><br>
             <input type="submit" value="Hae" />
+
         </form>
     </div>
     {% for message in get_flashed_messages() %}
       <p style="color: red;"> {{ message }} </p>
     {% endfor %}
 
-    {% if query %}
+    {% if query or flag %}
     <hr />
     <h2>Tulokset</h2>
 
