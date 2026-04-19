@@ -239,16 +239,38 @@ def fetch_posts():
         db.close()
 
 
-def search_post(query):
+def search_post(query, flag):
     db = get_db()
     try:
         cursor = db.cursor()
-        fetch_result = cursor.execute('''
-                SELECT p.postid, p.userid, p.title, p.content, p.timestamp
-                FROM posts p
-                JOIN userdata u ON u.userid = p.userid        
-                WHERE p.content LIKE ? OR p.title LIKE ?
-                ORDER BY p.timestamp DESC''', ("%" + query + "%", "%" + query + "%")).fetchall()
+        
+        conditions = []
+        params = []
+        
+        if query:
+            conditions.append("(p.content LIKE ? OR p.title LIKE ?)")
+            params.extend(["%" + query + "%", "%" + query + "%"])
+        
+        if flag:
+            conditions.append("pc.value = ?")
+            params.append(flag)
+
+
+        if not conditions:
+            return []
+
+        where_clause = " AND ".join(conditions)
+        
+        sql = f'''
+            SELECT p.postid, p.userid, p.title, p.content, p.timestamp
+            FROM posts p
+            JOIN userdata u ON u.userid = p.userid
+            JOIN post_classes pc ON pc.postid = p.postid
+            WHERE {where_clause}
+            ORDER BY p.timestamp DESC
+        '''
+        
+        fetch_result = cursor.execute(sql, params).fetchall()
         posts = list()
         column_names = [description[0] for description in cursor.description]
         for post in fetch_result:
