@@ -3,28 +3,48 @@
 {% block title %}Etusivu{% endblock %}
 
 {% block content %}
-  <div>
-    <h1>Etusivu</h1>
-    {% if not session.get('username') %}
-    <p>Tervetuloa!</p>
-    {% else %}
-    <p>Kirjauduttu sisään käyttäjällä {{ session.get('username') }}</p>
-    {% endif %}
-  </div>
+    <div>
+        <h1>Etusivu</h1>
+        {% if not session.get('username') %}
+        <p>Tervetuloa!</p>
+        {% else %}
+        <p>Kirjauduttu sisään käyttäjällä {{ session.get('username') }}</p>
+        {% endif %}
+    </div>
 
-  <div>
-    <h2>Viimeisimmät postaukset</h2>
-    {% for post in posts %}
-      <a href="/post/{{ post.get('postid') }}" id="post">
-        <div class="post">
-          <h3>{{ post.get('title') }}</h3>
-          <p>{{ post.get('content') }}</p>
-          <p>{{ post.get('timestamp') }}</p>
+    <div id='main-content'>
+        <div id='main-posts'>
+            <h2>Viimeisimmät postaukset</h2>
+            {% for post in posts %}
+                <a href="/post/{{ post.get('postid') }}" id="post">
+                    <div class="post">
+                        <h3>{{ post.get('title') }}</h3>
+                        <p>{{ post.get('content') }}</p>
+                        <p>{{ post.get('timestamp') }}</p>
+                        <footer>Julkaisija: {{ post.get('author') }}</footer>
+                    </div>
+                </a>
+            {% else %}
+                <p>Ei postauksia.</p>
+            {% endfor %}
         </div>
-      </a>
-    {% else %}
-      <p>Ei postauksia.</p>
-    {% endfor %}
-  </div>
+        <div id='main-lastvisited'>
+            <h2>Viimeisimmät vierailut</h2>
+            {% for visit in visits %}
+                <div class="visit">
+                    <p>{{ visit.get('timestamp') }} seconds ago - {{ visit.get('page_type') }}: 
+                    {% if visit.get('page_type') == 'post' %}
+                        <a href="/post/{{ visit.get('postid') }}">{{ visit.get('title') }}</a>
+                    {% elif visit.get('page_type') == 'user' %}
+                        <a href="/user/{{ visit.get('userid') }}">{{ visit.get('username') }}</a>
+                    {% else %}
+                        {{ visit.get('title') }}
+                    {% endif %}
+                    </p>
+                </div>
+            {% else %}
+                <p>Ei vierailuja.</p>
+            {% endfor %}
+        </div>
+    </div>
 {% endblock %}
-
