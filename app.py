@@ -198,12 +198,15 @@ def post_page(postid: int):
             redirect(url_for('post_page', postid=postid))
         return redirect(url_for('post_page', postid=postid))
 
-    if should_increment_visit('post', postid):
-        db.increment_page_visits('post', postid)
     try:
         post = db.fetch_post(postid)
     except ValueError:
         return abort(404)
+    
+    if post.get('userid') != session.get('userid'):
+        if should_increment_visit('post', postid):
+            db.increment_page_visits('post', postid)
+            
     comments = db.fetch_comments(postid)
     for comment in comments:
         try:
