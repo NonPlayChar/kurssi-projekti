@@ -3,32 +3,32 @@
 {% block title %}Luo postaus{% endblock %}
 
 {% block content %}
-  <div>
-    <h1>Luo postaus</h1>
-  </div>
-  <div>
-    <form action="/create-post" method="post">
-        <label for="title">Otsikko:</label><br>
-        <input type="text" id="title" name="title" required maxlength="150"><br><br>
+    <div>
+        <h1>Luo postaus</h1>
+    </div>
+    <div>
+        <form action="/create-post" method="post">
+            <label for="title">Otsikko:</label><br>
+            <input type="text" id="title" name="title" required maxlength="150"><br><br>
 
-        <label for="content">Sisältö:</label><br>
-        <textarea name="content" id="content" rows="10" cols="100" required maxlength="500"></textarea><br><br>
+            <label for="content">Sisältö:</label><br>
+            <textarea name="content" id="content" rows="10" cols="100" required maxlength="500"></textarea><br><br>
 
 
 
-          <label for="flags">Flags</label>: <br />
-          <select name="flag" id="flag">
-              <option value="">(valitse)</option>
-            {% for flag in flags %}
-              <option value="{{ flag }}">{{ flag }}</option>
-            {% endfor %}
-          </select>
-          <br><br>
-        <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
-        <input type="submit" value="Luo postaus">
-    </form>
-  </div>
-  {% for message in get_flashed_messages() %}
-    <p style="color: red;"> {{ message }} </p>
-  {% endfor %}
+                    <label for="flags">Flags</label>: <br />
+                    <select name="flag" id="flag">
+                        <option value="">(valitse)</option>
+                    {% for flag in flags %}
+                        <option value="{{ flag }}">{{ flag }}</option>
+                    {% endfor %}
+                </select>
+                <br><br>
+            <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
+            <input type="submit" value="Luo postaus">
+        </form>
+    </div>
+    {% for message in get_flashed_messages() %}
+        <p style="color: red;"> {{ message }} </p>
+    {% endfor %}
 {% endblock %}
