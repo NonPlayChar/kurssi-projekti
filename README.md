@@ -74,6 +74,7 @@ Sivustossa on vielä paljon asioita jotka tulee käsitellä ennen lopullista pal
 - Post include author
 - Post link shows comments count
 - Post show flag
+- Profile biography
 - Limiting lists of pages to pages
 - Links to userpages
 - More search categrories
