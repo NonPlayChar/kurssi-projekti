@@ -242,6 +242,11 @@ def post_page(postid: int):
     liked = False
     if session.get('userid'):
         liked = db.has_user_liked('post', postid, session['userid'])
+    try:
+        author = db.fetch_user(post.get('userid')).get('username')
+    except ValueError:
+        author = 'Unknown'
+    post['author'] = author
     return render_template('post-page.html', post=post, comments=comments, stats=stats, liked=liked)
 
 
