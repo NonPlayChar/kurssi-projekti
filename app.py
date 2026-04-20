@@ -58,7 +58,30 @@ def isAuth(f):
 @app.route("/")
 def index():
     posts = db.fetch_posts()
-    return render_template('index.html', posts=posts)
+    for post in posts:
+        try:
+            author = db.fetch_user(post.get('userid')).get('username')
+        except ValueError:
+            author = 'Unknown'
+        post['author'] = author
+    
+    last_visits = session.get('last_page_visits') or  []
+    print(last_visits)
+    visits = list()
+    if isinstance(last_visits, dict):
+        visits = list()
+        for k, v in last_visits.items():
+            if k.split(':')[0] == 'post':
+                visit = db.fetch_post(k.split(':')[1])
+            elif k.split(':')[0] == 'user':
+                visit = db.fetch_user(k.split(':')[1])
+                visit.pop('password')
+            visit['timestamp'] = int(time.time()) - int(v)
+            visit['page_type'] = k.split(':')[0]
+            visits.append(visit)
+    visits.sort(key=lambda x: x['timestamp'])
+    print(visits)
+    return render_template('index.html', posts=posts, visits=visits[:5])
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -160,6 +183,8 @@ def unlike_user(userid: int):
 def logout():
     session.pop('userid')
     session.pop('username')
+    session.pop('csrf_token')
+    session.pop('last_page_visits')
     return redirect(url_for('index'))
 
 
