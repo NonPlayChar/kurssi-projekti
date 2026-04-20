@@ -102,7 +102,7 @@ def login():
             session['username'] = result[1]
             session['csrf_token'] = secret_key()
             
-            if next_url == request.host_url + 'success':
+            if next_url == request.host_url + 'success': # Doesn't work when referrer is outside of the app
                 return redirect(url_for('index'))
             return redirect(next_url or url_for('index'))
         except ValueError as e:
