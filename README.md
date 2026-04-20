@@ -84,12 +84,6 @@ Sivustossa on vielä paljon asioita jotka tulee käsitellä ennen lopullista pal
 - Check for vulnerabilities
 - Update `readme.md`
 
-```
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
 <br><br><br>
 ***
 <sub>Ominaisuuksia päivitetään sitä mukaan kun ideoita tulee ja muistuu mieleen</sub>
