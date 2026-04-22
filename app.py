@@ -184,7 +184,8 @@ def logout():
     session.pop('userid')
     session.pop('username')
     session.pop('csrf_token')
-    session.pop('last_page_visits')
+    if session.get('last_page_visits'):
+        session.pop('last_page_visits') 
     return redirect(url_for('index'))
 
 
