@@ -195,6 +195,9 @@ def posting_page():
         validate_csrf_token()
         t = request.form['title']
         content = request.form['content']
+        if len(t) > 150 or len(content) > 500:
+            flash('Title or content is too long.')
+            return redirect(url_for('posting_page'))
         flag_value = request.form['flag'] if request.form['flag'] else None
         try:
             db.create_post(session['userid'], t, content, flag_value)
@@ -219,7 +222,7 @@ def post_page(postid: int):
             db.create_comment(session['userid'], postid, comment)
         except sqlite3.Error:
             flash('Failed to add comment. Please try again.')
-            redirect(url_for('post_page', postid=postid))
+            return redirect(url_for('post_page', postid=postid))
         return redirect(url_for('post_page', postid=postid))
 
     try:
@@ -301,6 +304,9 @@ def edit_page(postid, post):
         validate_csrf_token()
         update_title = request.form['title']
         updated_desc = request.form['content']
+        if len(update_title) > 150 or len(updated_desc) > 500:
+            flash('Title or content is too long.')
+            return redirect(url_for('edit_page', postid=postid))
         try:
             db.update_content(update_title, updated_desc, postid)
             return redirect(url_for('post_page', postid=postid))
