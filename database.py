@@ -264,8 +264,7 @@ def search_post(query, flag):
         sql = f'''
             SELECT p.postid, p.userid, p.title, p.content, p.timestamp
             FROM posts p
-            JOIN userdata u ON u.userid = p.userid
-            JOIN post_classes pc ON pc.postid = p.postid
+            LEFT JOIN post_classes pc ON pc.postid = p.postid
             WHERE {where_clause}
             ORDER BY p.timestamp DESC
         '''
