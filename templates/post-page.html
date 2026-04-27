@@ -47,7 +47,8 @@
         <br>
         {% for comment in comments %}
             <div class="comment">
-                <p>{{ comment.get('username') }}: {{ comment.get('content') }}</p>
+                <p>{{ comment.get('username') }}:</p>
+                <p id="content">{{ comment.get('content') }}</p>
                 <p>{{ comment.get('timestamp') }}</p>
             </div>
         {% else %}
