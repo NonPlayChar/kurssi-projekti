@@ -65,7 +65,7 @@ def index():
             author = 'Unknown'
         post['author'] = author
     
-    last_visits = session.get('last_page_visits') or  []
+    last_visits = session.get('last_page_visits') or {}
     visits = list()
     if isinstance(last_visits, dict):
         visits = list()
@@ -183,7 +183,7 @@ def logout():
     session.pop('userid')
     session.pop('username')
     session.pop('csrf_token')
-    session.pop('last_page_visits')
+    session.pop('last_page_visits', None)
     return redirect(url_for('index'))
 
 
