@@ -93,7 +93,8 @@ def register():
             return render_template('register.html', username=username)
         try:
             db.create_user(username, password)
-            return redirect(url_for('success'))
+            flash('Rekisteröityminen onnistui! Voit nyt kirjautua sisään.')
+            return redirect(url_for('login'))
         except sqlite3.IntegrityError:
             flash('Käyttäjänimi on jo käytössä.')
             return render_template('register.html', username=username)
