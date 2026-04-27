@@ -218,6 +218,9 @@ def post_page(postid: int):
         validate_csrf_token()
         
         comment = request.form['comment']
+        if len(comment) > 200:
+            flash('Comment is too long.')
+            return redirect(url_for('post_page', postid=postid))
         try:
             db.create_comment(session['userid'], postid, comment)
         except sqlite3.Error:
