@@ -16,7 +16,7 @@ body {
 
 
 nav {
-    background-color: rgb(70, 70, 70); /* Background color of the nav */
+    background-color: rgb(43, 43, 43); /* Background color of the nav */
     padding: 20px; /* Padding around the nav */
     border-radius: 4px;
     margin-bottom: 10px;
@@ -45,7 +45,7 @@ nav ul li a {
     color: white; /* Text color */
     text-decoration: none; /* Remove underline */
     padding: 8px;
-    background-color: rgb(133, 133, 133);
+    background-color: rgb(68, 68, 68);
     border-radius: 3px;
     box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
     transition: padding 0.3s;;
@@ -210,7 +210,8 @@ form#login-form input[type="text"], form#login-form input[type="password"] {
     border: solid;
     border-color: rgb(29, 29, 29);
     border-radius: 4px;
-    background-color: #646464;
+    background-color: rgb(39, 39, 39);
+    color: white;
 }
 
 form input[type="submit"] {
@@ -258,7 +259,8 @@ textarea, input {
     border: solid;
     border-color: rgb(29, 29, 29);
     border-radius: 4px;
-    background-color: #646464;
+    background-color: rgb(39, 39, 39);
+    color: white;
 }
 
 div#success {
@@ -283,9 +285,9 @@ div#success a {
 
 a.author {
     text-decoration: none;
-    color: rgb(204, 204, 204);
+    color: white;
     padding: 5px;
-    background-color: rgb(70, 70, 70);
+    background-color: rgb(39, 39, 39);
     border-radius: 3px;
     border-style: solid;
     border-color: rgb(255, 255, 255);
