@@ -66,7 +66,6 @@ def index():
         post['author'] = author
     
     last_visits = session.get('last_page_visits') or  []
-    print(last_visits)
     visits = list()
     if isinstance(last_visits, dict):
         visits = list()
@@ -80,7 +79,6 @@ def index():
             visit['page_type'] = k.split(':')[0]
             visits.append(visit)
     visits.sort(key=lambda x: x['timestamp'])
-    print(visits)
     return render_template('index.html', posts=posts, visits=visits[:5])
 
 
@@ -124,6 +122,7 @@ def login():
             session['userid'] = result[0]
             session['username'] = result[1]
             session['csrf_token'] = secret_key()
+            session['last_page_visits'] = {}
             
             if next_url == request.host_url + 'success': # Doesn't work when referrer is outside of the app
                 return redirect(url_for('index'))
