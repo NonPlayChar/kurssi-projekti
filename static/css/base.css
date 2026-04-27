@@ -290,3 +290,14 @@ a.author {
     border-style: solid;
     border-color: rgb(255, 255, 255);
 }
+
+button#like {
+    padding: 5px;
+    background-color: rgb(39, 39, 39);
+    color: white;
+    border-radius: 3px;
+    border-style: solid;
+    border-color: rgb(255, 255, 255);
+    cursor: pointer;
+    margin-top: 10px;
+}

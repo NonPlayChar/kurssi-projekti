@@ -6,7 +6,7 @@
 <div>
     <div id="post-page">
         <h1>{{ post.get('title') }}</h1>
-        <p>{{ post.get('content') }}</p>
+        <p id="content">{{ post.get('content') }}</p>
         {% if session.get('userid') == post.get('userid') %}
             <a href="/delete-post/{{ post.get('postid') }}" id="delete">Poista postaus</a>
             <a href="/edit/{{ post.get('postid') }}" id="edit">Muokkaa postausta</a>
@@ -14,16 +14,17 @@
         <p>{{ post.get('timestamp') }}</p>
         <p>Käyntiä: {{ stats.get('visits') }} | Tykkäyksiä: {{ stats.get('likes') }}</p>
         <footer>Julkaisija: <a href="/user/{{ post.get('userid') }}" class="author">{{ post.get('author') }}</a></footer>
+        <br>
         {% if session.get('userid') %}
             {% if not liked %}
                 <form action="{{ url_for('like_post', postid=post.get('postid')) }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
-                    <button type="submit">Tykkää postauksesta</button>
+                    <button type="submit" id="like">Tykkää postauksesta</button>
                 </form>
             {% else %}
                 <form action="{{ url_for('unlike_post', postid=post.get('postid')) }}" method="post">
                     <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
-                    <button type="submit">Poista tykkäys postauksesta</button>
+                    <button type="submit" id="like">Poista tykkäys postauksesta</button>
                 </form>
             {% endif %}
         {% endif %}
