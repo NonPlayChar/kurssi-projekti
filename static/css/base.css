@@ -9,6 +9,8 @@ body {
     background-repeat: repeat; /* Tile the background image */
     background-attachment: fixed; /* Allow the background image to scroll with the content */
     background-size: auto; 
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 
@@ -160,6 +162,10 @@ div#post-page {
     margin: 20px;
 }
 
+div p#content {
+    white-space: pre-wrap; /* Preserve whitespace and line breaks */
+}
+
 header#header {
     margin-bottom: 20px; /* Space below the header */
 }
@@ -240,6 +246,10 @@ div.comment {
     background-image: url('../images/postbackground.png');
     background-size: auto;
     background-color: #000000;
+}
+
+div.comment p#content {
+    white-space: pre-wrap; /* Preserve whitespace and line breaks */
 }
 
 textarea, input {
