@@ -1,4 +1,5 @@
 import sqlite3
+import datetime
 from functions import hashit, token
 
 
@@ -12,6 +13,8 @@ def get_db():
         print(f'Failed to connect to database: {e}')
         raise
 
+def timenow():
+    return datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
 def to_dict(key, value) -> dict:
     return {key[i]: value[i] for i in range(len(key))}
@@ -65,8 +68,8 @@ def create_user(uname, pswrd, pfp=None):
     db = get_db()
     try:
         db.execute('''INSERT INTO userdata
-            (userid, username, password, pfp, joindate) VALUES (?, ?, ?, ?, datetime('now'))
-        ''', (uid, username, password, pfp))
+            (userid, username, password, pfp, joindate) VALUES (?, ?, ?, ?, ?)
+        ''', (uid, username, password, pfp, timenow()))
         db.commit()
     except sqlite3.Error as e:
         print(f'Database error in create_user: {e}')
@@ -128,8 +131,8 @@ def create_post(uid: int, t, d, flag_value):
     try:
         postid = token(fetch_postids())
         db.execute('''INSERT INTO posts
-                    (postid, userid, title, content, timestamp) VALUES (?, ?, ?, ?, datetime('now'))
-                    ''', (postid, int(uid), t, d))
+                    (postid, userid, title, content, timestamp) VALUES (?, ?, ?, ?, ?)
+                    ''', (postid, int(uid), t, d, timenow()))
         db.commit()
         db.execute('''
                    INSERT INTO post_classes (postid, title, value) VALUES (?, ?, ?)
@@ -264,8 +267,7 @@ def search_post(query, flag):
         sql = f'''
             SELECT p.postid, p.userid, p.title, p.content, p.timestamp
             FROM posts p
-            JOIN userdata u ON u.userid = p.userid
-            JOIN post_classes pc ON pc.postid = p.postid
+            LEFT JOIN post_classes pc ON pc.postid = p.postid
             WHERE {where_clause}
             ORDER BY p.timestamp DESC
         '''
@@ -287,8 +289,8 @@ def create_comment(uid, postid, comment):
     db = get_db()
     try:
         db.execute('''INSERT INTO comments
-                    (commentid, postid, userid, content, timestamp) VALUES (?, ?, ?, ?, datetime('now'))
-                    ''', (token(fetch_commentids()), postid, uid, comment))
+                    (commentid, postid, userid, content, timestamp) VALUES (?, ?, ?, ?, ?)
+                    ''', (token(fetch_commentids()), postid, uid, comment, timenow()))
         db.commit()
     except sqlite3.Error as e:
         print(f'Database error in create_comment: {e}')

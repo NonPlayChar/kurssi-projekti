@@ -65,8 +65,7 @@ def index():
             author = 'Unknown'
         post['author'] = author
     
-    last_visits = session.get('last_page_visits') or  []
-    print(last_visits)
+    last_visits = session.get('last_page_visits') or {}
     visits = list()
     if isinstance(last_visits, dict):
         visits = list()
@@ -80,7 +79,6 @@ def index():
             visit['page_type'] = k.split(':')[0]
             visits.append(visit)
     visits.sort(key=lambda x: x['timestamp'])
-    print(visits)
     return render_template('index.html', posts=posts, visits=visits[:5])
 
 
@@ -95,7 +93,8 @@ def register():
             return render_template('register.html', username=username)
         try:
             db.create_user(username, password)
-            return redirect(url_for('success'))
+            flash('Rekisteröityminen onnistui! Voit nyt kirjautua sisään.')
+            return redirect(url_for('login'))
         except sqlite3.IntegrityError:
             flash('Käyttäjänimi on jo käytössä.')
             return render_template('register.html', username=username)
@@ -124,6 +123,7 @@ def login():
             session['userid'] = result[0]
             session['username'] = result[1]
             session['csrf_token'] = secret_key()
+            session['last_page_visits'] = {}
             
             if next_url == request.host_url + 'success': # Doesn't work when referrer is outside of the app
                 return redirect(url_for('index'))
@@ -197,6 +197,9 @@ def posting_page():
         validate_csrf_token()
         t = request.form['title']
         content = request.form['content']
+        if len(t) > 150 or len(content) > 500:
+            flash('Title or content is too long.')
+            return redirect(url_for('posting_page'))
         flag_value = request.form['flag'] if request.form['flag'] else None
         try:
             db.create_post(session['userid'], t, content, flag_value)
@@ -217,11 +220,14 @@ def post_page(postid: int):
         validate_csrf_token()
         
         comment = request.form['comment']
+        if len(comment) > 200:
+            flash('Comment is too long.')
+            return redirect(url_for('post_page', postid=postid))
         try:
             db.create_comment(session['userid'], postid, comment)
         except sqlite3.Error:
             flash('Failed to add comment. Please try again.')
-            redirect(url_for('post_page', postid=postid))
+            return redirect(url_for('post_page', postid=postid))
         return redirect(url_for('post_page', postid=postid))
 
     try:
@@ -303,6 +309,9 @@ def edit_page(postid, post):
         validate_csrf_token()
         update_title = request.form['title']
         updated_desc = request.form['content']
+        if len(update_title) > 150 or len(updated_desc) > 500:
+            flash('Title or content is too long.')
+            return redirect(url_for('edit_page', postid=postid))
         try:
             db.update_content(update_title, updated_desc, postid)
             return redirect(url_for('post_page', postid=postid))

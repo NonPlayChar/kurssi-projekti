@@ -6,16 +6,17 @@
     <div>
         <h1>Käyttäjän {{ user.get('username') }} profiili</h1>
         <p>Käyntiä: {{ stats.get('visits') }} | Tykkäyksiä: {{ stats.get('likes') }}</p>
+        <br>
         {% if session.get('userid') %}
             {% if not liked %}
                 <form action="{{ url_for('like_user', userid=user.get('userid')) }}" method="post">
                 <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
-                <button type="submit">Tykkää profiilista</button>
+                <button type="submit" id="like">Tykkää profiilista</button>
                 </form>
             {% else %}
                 <form action="{{ url_for('unlike_user', userid=user.get('userid')) }}" method="post">
                 <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
-                <button type="submit">Poista tykkäys profiilista</button>
+                <button type="submit" id="like">Poista tykkäys profiilista</button>
                 </form>
             {% endif %}
         {% endif %}

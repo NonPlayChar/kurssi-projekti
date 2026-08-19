@@ -19,7 +19,7 @@
                 <a href="/post/{{ post.get('postid') }}" id="post">
                     <div class="post">
                         <h3>{{ post.get('title') }}</h3>
-                        <p>{{ post.get('content') }}</p>
+                        <p id="content">{{ post.get('content') }}</p>
                         <p>{{ post.get('timestamp') }}</p>
                         <footer>Julkaisija: {{ post.get('author') }}</footer>
                     </div>

@@ -12,7 +12,7 @@
             <br>
             <h2>Content</h2>
             <br>
-            <textarea name="content" rows="5" cols="40" required maxlength="500" >{{ post.get('content') }}</textarea>
+            <textarea name="content" rows="20" cols="200" required maxlength="500" >{{ post.get('content') }}</textarea>
             <br><br>
             <input type="hidden" name="csrf_token" value="{{ session.get('csrf_token') }}">
             <input type="submit" value="Päivitä postaus">
